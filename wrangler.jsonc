@@ -19,13 +19,7 @@
 	 * Define Workflows to orchestrate multi-step processes
 	 * https://developers.cloudflare.com/workflows/
 	 */
-	"workflows": [
-		{
-			"name": "my-workflow",
-			"binding": "MY_WORKFLOW",
-			"class_name": "MyWorkflow"
-		}
-	],
+
 	/**
 	 * Durable Objects
 	 * Used for WebSocket state management and real-time updates
@@ -39,6 +33,48 @@
 			}
 		]
 	},
+{
+  // ...
+  "unsafe": {
+    "bindings": [
+      {
+        "name": "AI_SEARCH_NS",
+        "type": "ai_search_namespace",
+        "namespace": "paulibaby-agent-ns"
+      },
+      {
+        "name": "WORKFLOW_STATUS",
+        "type": "durable_object_namespace",
+        "class_name": "WorkflowStatusDO",
+        "namespace_id": "b9e5ebdeb50141a9af3aeae36b2966dd"
+      }
+    ]
+  },
+  "d1_databases": [
+    {
+      "binding": "e365_D1",
+      "database_id": "b73b0041-5672-42c2-88fc-7d78bb031bb8"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "e365_R2_content",
+      "bucket_name": "cms-content"
+    },
+    {
+      "binding": "e365_R2_media",
+      "bucket_name": "cms-media"
+    }
+  ],
+  "workflows": [
+    {
+      "binding": "MY_WORKFLOW",
+      "name": "my-workflow",
+      "class_name": "MyWorkflow"
+    }
+  ],
+  // ...
+}
 	/**
 	 * Migrations
 	 * Required for Durable Objects
